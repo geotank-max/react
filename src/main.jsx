@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import Beginner from './Beginner.jsx'
+import TeamDirectory from './Class/Arrow/TeamDirectory'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Beginner />
+    <TeamDirectory />
   </StrictMode>,
 )
