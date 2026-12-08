@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import Destructuring from './Class/Destructuring/destructuring_array'
+import Object from './Class/Destructuring/object'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Destructuring />
+    <Object />
   </StrictMode>,
 )
