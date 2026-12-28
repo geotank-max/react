@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import ProductCard from './Class/Ternary_Operator/product_card'
+import SimpleFormUpgrade from './Class/Form/SimpleFormUpgrade'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ProductCard />
+    <SimpleFormUpgrade />
   </StrictMode>
 )
