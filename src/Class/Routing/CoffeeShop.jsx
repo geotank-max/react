@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router';
+import { BrowserRouter, Routes, Route, Link, Outlet } from 'react-router';
 
 function Home() {
     return(
@@ -9,17 +9,43 @@ function Home() {
     );
 }
 
-function Menu() {
-    return (
+function ManuLayout() {
+    return(
         <div>
-            <h1>Our Menu</h1>
-            <ul>
-                <li>Espresso — $2.50</li>
-                <li>Iced Latte — $4.00</li>
-                <li>Caramel Macchiato — $4.50</li>
-                <li>Butter Croissant — $3.00</li>
-            </ul>
+            <h1>Our menu</h1>
+
+            <nav style={{ marginBottom: '1rem', borderBottom: '1px dashed #aaa', paddingBottom: '0.5rem' }}>
+                <Link to="/menu">All Featured</Link> |{" "}
+                <Link to="/menu/drink">Drinks</Link> |{" "}
+                <Link to="/menu/pastries">Pastries</Link>
+            </nav>
+
+            <Outlet/>
         </div>
+    );
+}
+
+function ManuIndex() {
+    return <p>Pick a category above to browse our freshly made drinks and pastreis!</p>;
+}
+
+function Drink() {
+    return(
+        <ul>
+            <li>Espresso — $2.50</li>
+            <li>Iced Latte — $4.00</li>
+            <li>Caramel Macchiato — $4.50</li>
+        </ul>
+    );
+}
+
+function Pastries() {
+    return(
+        <ul>
+            <li>Butter Croissant — $3.00</li>
+            <li>Blueberry Muffin — $3.50</li>
+            <li>Cinnamon Roll — $4.00</li>
+        </ul>
     );
 }
 
@@ -49,16 +75,21 @@ export default function App() {
         <BrowserRouter>
             <nav style={{ padding: '1rem', borderBottom: '1px solid #ccc'}}>
                 <Link to="/">Home</Link> | {" "}
-                <Link to="/menu">Menu</Link> |      {" "}
+                <Link to="/menu">Menu</Link> |{" "}
                 <Link to="/location">Location</Link>
             </nav>
 
             <main style={{ padding: '1rem' }}>
                 <Routes>
                     <Route path='/' element={<Home />}/>
-                    <Route path='/menu' element={<Menu />}/>
-                    <Route path='/location' element={<Location />}/>
 
+                    <Route path='/menu' element={<ManuLayout />}>
+                        <Route index element={<ManuIndex />}/>
+                        <Route path='drink' element={<Drink />}/>
+                        <Route path='pastries' element={<Pastries />}/>
+                    </Route>
+
+                    <Route path='/location' element={<Location />}/>
                     <Route path='*' element={<NotFound />}/>
                 </Routes>
             </main>
